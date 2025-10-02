@@ -37,7 +37,7 @@ position_data <- read_csv(
   mutate(
     # Build some custom sections by collapsing others
     section = case_when(
-      section %in% c('research_positions', 'industry_positions', 'consulting_positions') ~ 'positions', 
+      section %in% c('research_positions', 'industry_positions') ~ 'positions', 
       section %in% c('data_science_writings','academic_articles') ~ 'writings',
       TRUE ~ section
     )

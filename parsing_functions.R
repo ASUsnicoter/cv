@@ -50,35 +50,33 @@ print_section <- function(position_data, section_id){
   position_data %>% 
     filter(section == section_id) %>% 
     arrange(desc(end)) %>% 
-    mutate(id = 1:n()) %>% 
+    mutate(id = row_number()) %>% 
     pivot_longer(
       starts_with('description'),
       names_to = 'description_num',
       values_to = 'description'
     ) %>% 
     filter(!is.na(description) | description_num == 'description_1') %>%
-    group_by(id) %>% 
-    mutate(
+    group_by(id, title, institution, loc, start, end) %>% 
+    summarise(
       descriptions = list(description),
-      no_descriptions = is.na(first(description))
+      .groups = "drop"
     ) %>% 
-    ungroup() %>% 
-    filter(description_num == 'description_1') %>% 
     mutate(
       timeline = ifelse(
         is.na(start) | start == end,
-        end,
-        glue('{end} - {start}')
+        as.character(end),
+        glue::glue("{end} - {start}")
       ),
-      description_bullets = ifelse(
-        no_descriptions,
-        ' ',
-        map_chr(descriptions, ~paste('-', ., collapse = '\n'))
+      description_bullets = purrr::map_chr(
+        descriptions, ~ paste("-", .x, collapse = "\n")
       )
     ) %>% 
-    strip_links_from_cols(c('title', 'description_bullets')) %>% 
-    mutate_all(~ifelse(is.na(.), 'N/A', .)) %>% 
-    glue_data(
+    strip_links_from_cols(c("title", "description_bullets")) %>% 
+    mutate(across(where(is.character), ~ifelse(is.na(.), "N/A", .))) %>% 
+    # ✅ borrar columnas que no usamos en glue
+    select(title, loc, institution, timeline, description_bullets) %>% 
+    glue::glue_data(
       "### {title}",
       "\n\n",
       "{loc}",
@@ -88,9 +86,10 @@ print_section <- function(position_data, section_id){
       "{timeline}", 
       "\n\n",
       "{description_bullets}",
-      "\n\n\n",
+      "\n\n\n"
     )
 }
+
 
 # Construct a bar chart of skills
 build_skill_bars <- function(skills, out_of = 5){

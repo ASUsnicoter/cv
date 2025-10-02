@@ -1,6 +1,6 @@
 ---
-title: Nick Strayer's Resume"
-author: Nick Strayer
+title: Santiago Nicotera's Resume"
+author: Santiago Nicotera Balatti
 date: "`r Sys.Date()`"
 output:
   pagedown::html_resume:
@@ -29,13 +29,16 @@ source('parsing_functions.R')
 
 # First let's get the data, filtering to only the items tagged as
 # Resume items
-position_data <- read_csv('positions.csv') %>% 
+position_data <- read_csv(
+  'positions.csv',
+  locale = locale(encoding = "UTF-8")
+) %>% 
   filter(in_resume) %>% 
   mutate(
     # Build some custom sections by collapsing others
     section = case_when(
-      section %in% c('research_positions', 'industry_positions') ~ 'positions', 
-      section %in% c('data_science_writings', 'by_me_press') ~ 'writings',
+      section %in% c('research_positions', 'industry_positions', 'consulting_positions') ~ 'positions', 
+      section %in% c('data_science_writings','academic_articles') ~ 'writings',
       TRUE ~ section
     )
   ) 
@@ -54,11 +57,10 @@ Contact {#contact}
 
 
 
-- <i class="fa fa-envelope"></i> nick.strayer@gmail.com
-- <i class="fa fa-twitter"></i> NicholasStrayer
-- <i class="fa fa-github"></i> github.com/nstrayer
-- <i class="fa fa-link"></i> [nickstrayer.me](http://nickstrayer.me/)
-- <i class="fa fa-phone"></i> (734) 645-0110
+- <i class="fa fa-envelope"></i> snicoter@asu.edu
+- <i class="fa fa-github"></i> github.com/asusnicoter
+- <i class="fa fa-link"></i> [snicotera.io](https://asusnicoter.github.io/snicotera/)
+- <i class="fa fa-phone"></i> (520) 702-1616
 
 
 
@@ -70,12 +72,12 @@ Language Skills {#skills}
 skills <- tribble(
   ~skill,               ~level,
   "R",                  5,
-  "Javascript (d3.js)", 4.5,
   "Python",             4,
+  "Power BI",           4,
   "Bash",               3.5,
-  "SQL",                3,
-  "C++",                3,
-  "AWK",                3
+  "SQL",                3.5,
+  "STATA",              3,
+  "Javascript",         3,
 )
 build_skill_bars(skills)
 ```
@@ -85,12 +87,10 @@ build_skill_bars(skills)
 Open Source Contributions {#open-source}
 --------------------------------------------------------------------------------
 
-All projects available at `github.com/nstrayer/<name>`
+All projects available at `github.com/asusnicoter/<name>`
 
 
-- `shinysense`: R package to use sensor data in Shiny apps
-- `tuftesque`: Hugo theme (behind LiveFreeOrDichotomize.com)
-- `slid3r`: D3 add-on for fully svg slider inputs
+- `gpsperfiles`: R package to calculate Public social expenditure in Uruguay
 
 
 More info {#more-info}
@@ -104,7 +104,7 @@ Disclaimer {#disclaimer}
 
 Made w/ [**pagedown**](https://github.com/rstudio/pagedown). 
 
-Source code: [github.com/nstrayer/cv](https://github.com/nstrayer/cv).
+Source code: [github.com/asusnicoter/cv](https://github.com/asusnicoter/cv).
 
 Last updated on `r Sys.Date()`.
 
@@ -114,13 +114,15 @@ Last updated on `r Sys.Date()`.
 Main
 ================================================================================
 
-Nick Strayer {#title}
+Santiago Nicotera Balatti {#title}
 --------------------------------------------------------------------------------
 
 ```{r}
-intro_text <- "I have made [visualizations viewed by hundreds of thousands of people](https://www.nytimes.com/interactive/2016/08/26/us/college-student-migration.html), [sped up query times for 25 terabytes of data by an average of 4,800 times](https://livefreeordichotomize.com/2019/06/04/using_awk_and_r_to_parse_25tb/), and built [packages for R](https://github.com/nstrayer/shinysense) that let you [do magic](http://nickstrayer.me/dataDayTexas/).
+intro_text <- "I have developed automated reporting pipelines with RMarkdown, LaTeX, and Docker for educational and policy data, designed dashboards and data tools with RShiny, SQL, and Superset, and built web scraping and validation systems in Python (Selenium, PyMuPDF) integrated with LLMs for compliance and quality assurance.
 
-Currently searching for a data science position that allows me to build tools using visualization and machine learning to help people explore and understand their data. 
+I have also contributed to research and evaluation projects in sociology, education, and social policy, co-authoring publications for UNICEF and Uruguay’s Ministry of Social Development, and leading data operations for the 2023 National Census in Uruguay.
+
+Currently pursuing a Master’s in Program Evaluation and Data Analytics at Arizona State University, I am seeking a data science position where I can apply my skills in automation, visualization, and machine learning to help organizations explore, evaluate, and better understand their data.
 "
 
 
